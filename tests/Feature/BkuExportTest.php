@@ -92,4 +92,32 @@ class BkuExportTest extends TestCase
         $response->assertStatus(200);
         $response->assertHeader('content-type', 'application/pdf');
     }
+
+    public function test_bku_pdf_view_renders_updated_pimpinan_blud_and_manajer_ketua_signatures()
+    {
+        $html = view('admin.pdf.bku', [
+            'periodeJudul' => 'PERIODE BULAN NOVEMBER 2026',
+            'saldoAwalLabel' => '01 November 2026',
+            'saldoAwal' => 0,
+            'ledgerItems' => [],
+            'totalDebet' => 0,
+            'totalPenerimaanKumulatif' => 0,
+            'totalKredit' => 0,
+            'saldoAkhir' => 0,
+            'tanggalAwalFormatted' => '01 November 2026',
+            'rekapPembayaran' => null,
+        ])->render();
+
+        $this->assertStringContainsString('Mengetahui :', $html);
+        $this->assertStringContainsString('Pimpinan BLUD,', $html);
+        $this->assertStringContainsString('H. Cepy Wahyudin, A.Md, S.Kom, M.Kom', $html);
+        $this->assertStringContainsString('NIP. 19840825 201001 1 001', $html);
+
+        $this->assertStringContainsString('Manajer/Ketua,', $html);
+        $this->assertStringContainsString('Dini Yudi Kasimamora, S.Tr.Par', $html);
+        $this->assertStringContainsString('NIP. 19930311 202012 2 022', $html);
+
+        $this->assertStringNotContainsString('Menyetujui, :', $html);
+        $this->assertStringNotContainsString('Bagian Administrasi,', $html);
+    }
 }

@@ -53,21 +53,26 @@
             white-space: nowrap;
         }
         
+        .signature-wrapper {
+            margin-top: 35px;
+            page-break-inside: avoid;
+        }
         .signature-table {
             width: 100%;
             border-collapse: collapse;
             border: none;
-            margin-top: 35px;
             page-break-inside: avoid;
         }
         .signature-table td {
             border: none;
-            padding: 0;
+            padding: 0 12px;
             vertical-align: top;
+            text-align: center;
             font-size: 10pt;
+            line-height: 1.35;
         }
         .signature-space {
-            height: 60px;
+            height: 62px;
         }
     </style>
 </head>
@@ -223,19 +228,26 @@
     </table>
 
     <!-- Tanda Tangan -->
-    <table class="signature-table">
-        <tr>
-            <td style="width: 50%; padding-left: 20px;">
-                Menyetujui, :<br>
-                Manajer/Ketua,
-                <div class="signature-space"></div>
-            </td>
-            <td style="width: 50%; padding-left: 40px;">
-                Bagian Administrasi,
-                <div class="signature-space"></div>
-            </td>
-        </tr>
-    </table>
+    <div class="signature-wrapper">
+        <table class="signature-table">
+            <tr>
+                <td style="width: 50%;">
+                    Mengetahui :<br>
+                    Pimpinan BLUD,
+                    <div class="signature-space"></div>
+                    <strong>H. Cepy Wahyudin, A.Md, S.Kom, M.Kom</strong><br>
+                    NIP. 19840825 201001 1 001
+                </td>
+                <td style="width: 50%;">
+                    &nbsp;<br>
+                    Manajer/Ketua,
+                    <div class="signature-space"></div>
+                    <strong>Dini Yudi Kasimamora, S.Tr.Par</strong><br>
+                    NIP. 19930311 202012 2 022
+                </td>
+            </tr>
+        </table>
+    </div>
 
 </body>
 </html>
